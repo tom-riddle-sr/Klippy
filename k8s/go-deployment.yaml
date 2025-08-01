@@ -1,0 +1,25 @@
+# 檔案路徑: k8s/go-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-deployment
+spec:
+  replicas: 2 # 小試牛刀，我們來跑 2 個 Go 應用程式的副本，體驗一下 K8s 的能力
+  selector:
+    matchLabels:
+      app: go-app
+  template:
+    metadata:
+      labels:
+        app: go-app
+    spec:
+      containers:
+      - name: go-container
+        image: lotichang0620/klipper-backend:latest
+        ports:
+        - containerPort: 8080 # 我們 Go 程式內部監聽的 Port
+        env: # <-- 關鍵步驟：注入環境變數
+        - name: GIN_MODE
+          value: "release"
+        - name: REDIS_ADDR
+          value: "redis-service:6379" # <-- 告訴 Go 程式 Redis 在哪裡

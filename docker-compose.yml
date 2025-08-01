@@ -1,0 +1,22 @@
+services:
+  # 這是你的 Go 後端服務
+  backend:
+    build: .  # 告訴 Docker Compose 使用當前目錄的 Dockerfile 來建置 image
+    ports:
+      - "8085:8080" # 將你 Mac 的 8085 port 映射到容器的 8080 port
+    environment:
+      # 告訴你的 Go 程式，Redis 的主機位置叫做 "redis"
+      REDIS_ADDR: redis:6379
+    depends_on:
+      - redis # 確保 redis 服務先於 backend 啟動
+
+  # 這是我們的 Redis 資料庫服務
+  redis:
+    image: "redis:alpine" # 使用官方的輕量級 Redis image
+    ports:
+      - "6379:6379" # 將 Mac 的 6379 port 映射到容器，方便你用桌面工具連接
+    volumes:
+      - redis-data:/data # 將 Redis 的資料持久化，避免容器重啟後資料遺失
+
+volumes:
+  redis-data:

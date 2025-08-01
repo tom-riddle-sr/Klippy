@@ -1,0 +1,14 @@
+# 檔案路徑: k8s/redis-service.yaml
+apiVersion: v1
+kind: Service # 物件類型：服務
+metadata:
+  name: redis-service # 這個 Service 的名字，非常重要！
+spec:
+  # 這個 Service 會尋找所有標籤為 app: redis 的 Pod，並將流量導向它們
+  # 這正好對應到我們在 redis-deployment.yaml 裡設定的 labels
+  selector:
+    app: redis
+  ports:
+    - protocol: TCP
+      port: 6379      # 這個 Service 自己開放的 Port
+      targetPort: 6379 # 轉送到目標 Pod 內部容器的 Port

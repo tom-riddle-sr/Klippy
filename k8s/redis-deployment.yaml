@@ -1,0 +1,27 @@
+# 檔案路徑: k8s/redis-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment # 物件類型：部署
+metadata:
+  name: redis-deployment # 這個 Deployment 的名字
+spec:
+  replicas: 1 # 我們只需要一個 Redis 實例，所以副本數是 1
+  selector:
+    matchLabels:
+      app: redis # 選擇標籤是 redis 的 Pod 來管理
+  template:
+    metadata:
+      labels:
+        app: redis # 為我們等一下要建立的 Pod 打上 redis 的標籤
+    spec:
+      containers:
+      - name: redis-container # 容器的名字
+        image: redis:7-alpine # 使用的映像檔，和 docker-compose 一樣
+        ports:
+        - containerPort: 6379 # 容器內部開放的 Port
+        volumeMounts: # <-- 關鍵步驟：將 Volume 掛載到容器內部
+        - name: redis-storage # 掛載點的名稱（下面會定義）
+          mountPath: /data # 掛載到容器裡的這個路徑
+      volumes: # <-- 關鍵步驟：宣告這個 Pod 要使用的儲存空間
+      - name: redis-storage # 給這個儲存空間一個名字
+        persistentVolumeClaim:
+          claimName: redis-pvc # 指定使用我們之前建立的 redis-pvc

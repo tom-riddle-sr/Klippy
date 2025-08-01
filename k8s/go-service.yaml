@@ -1,0 +1,20 @@
+# 檔案路徑: k8s/go-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-service
+spec:
+  # 關鍵：使用 NodePort 類型來對外暴露服務
+  type: NodePort
+  selector:
+    app: go-app # 尋找所有標籤為 app: go-app 的 Pod
+  ports:
+    - protocol: TCP
+      # 這個 Service 在叢集內部的 Port
+      # 其他 Pod 可以用 http://go-service:8085 來訪問
+      port: 8085
+      # 轉送到 Go Pod 容器內部的 Port
+      # 必須和我們 Go 程式監聽的 Port 以及 Dockerfile EXPOSE 的 Port 一致
+      targetPort: 8080
+      # nodePort: 30007 # (可選) 你可以手動指定一個 30000-32767 之間的 Port
+                      # 如果不寫，Kubernetes 會自動幫你選一個

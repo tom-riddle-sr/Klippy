@@ -1,0 +1,11 @@
+# 檔案路徑: k8s/redis-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim # 物件類型：持久化儲存宣告
+metadata:
+  name: redis-pvc # 這個 PVC 的名字
+spec:
+  accessModes:
+    - ReadWriteOnce # 存取模式：代表這個儲存空間一次只能被一個節點掛載讀寫
+  resources:
+    requests:
+      storage: 1Gi # 申請 1 GB 的儲存空間
